@@ -38,7 +38,7 @@ export default function Home() {
     if (loading) {
         return (
             <main className="container">
-                <p>Loading events...</p>
+                <div className="status-box">Loading campus events...</div>
             </main>
         );
     }
@@ -55,25 +55,47 @@ export default function Home() {
 
     return (
         <main className="container">
-            <h1>CampusConnect</h1>
-            <p className="muted">Discover and RSVP to campus events</p>
+            <header className="hero">
+                <span className="hero-eyebrow">Campus Events Directory</span>
+                <h1>CampusConnect</h1>
+                <p className="muted">
+                    Discover, host, and RSVP to upcoming club events across campus.
+                </p>
+            </header>
 
-            <section className="stats">
+            <section className="stats" aria-label="Event summary">
                 <StatCard label="Total events" value={events.length} />
                 <StatCard label="Showing" value={filtered.length} />
                 <StatCard label="My RSVPs" value={registeredIds.length} />
             </section>
 
-            <section className="controls">
-                <input
-                    type="text"
-                    placeholder="Search events..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    aria-label="Search events"
-                />
+            <section className="controls" aria-label="Search and filter">
+                <div className="search-wrap">
+                    <svg
+                        className="search-icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input
+                        type="text"
+                        placeholder="Search events by title..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        aria-label="Search events"
+                    />
+                </div>
 
-                <div>
+                <div className="chips">
                     {categories.map((c) => (
                         <button
                             key={c}
@@ -87,7 +109,7 @@ export default function Home() {
             </section>
 
             {filtered.length === 0 ? (
-                <p>No events found.</p>
+                <div className="status-box">No events match your current filter.</div>
             ) : (
                 <section className="grid">
                     {filtered.map((e) => (
